@@ -804,6 +804,20 @@ a {
   border: 1px solid var(--hair);
 }
 
+.credit {
+  max-width: 28rem;
+  margin: 18px auto 0;
+  padding: 0 72px 0 12px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.credit a {
+  color: var(--oxblood);
+}
+
 .music {
   position: fixed;
   right: max(14px, env(safe-area-inset-right, 0px));
