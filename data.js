@@ -10,7 +10,7 @@ export const wedding = {
   blessing: "॥ श्री गणेशाय नमः ॥",
   invitationLine: "You are invited\nto the wedding of",
   lede: "Two days, from Vidya Niwas to Aamrapaali Living Green Resort.",
-  coupleIntro: "Join us in Lucknow for two days of celebration, from Matri Pujan at Vidya Niwas to the wedding.",
+  coupleIntro: "Join us as we begin our happily ever after.",
   dates: {
     start: "2027-01-23",
     end: "2027-01-24",
@@ -23,15 +23,15 @@ export const wedding = {
   couple: {
     bride: {
       name: "Pavani",
-      lineage: "Daughter of Shikha Srivastava and Abhay Anand",
-      parents: ["Shikha Srivastava", "Abhay Anand"],
+      lineage: "Daughter of Smt. Shikha Srivastava and Shri Abhay Anand",
+      parents: ["Smt. Shikha Srivastava", "Shri Abhay Anand"],
       photo: "photos/pavani.jpg",
       photoAlt: "Pavani",
     },
     groom: {
       name: "Shashank",
-      lineage: "Son of Reeva Singh and Rajesh Kumar Ravi",
-      parents: ["Reeva Singh", "Rajesh Kumar Ravi"],
+      lineage: "Son of Smt. Reeva Singh and Shri Rajesh Kumar Ravi",
+      parents: ["Smt. Reeva Singh", "Shri Rajesh Kumar Ravi"],
       photo: "photos/shashank.jpg",
       photoAlt: "Shashank",
     },

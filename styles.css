@@ -192,11 +192,15 @@ a {
 }
 
 .names .lineage {
-  margin-top: 7px;
+  margin-top: 2px;
   font: 500 1.02rem/1.35 var(--body);
   color: var(--on-dark-soft);
-  max-width: 28ch;
-  text-wrap: balance;
+  max-width: 100%;
+  text-wrap: pretty;
+}
+
+.names .parent {
+  white-space: nowrap;
 }
 
 .names .join {
@@ -226,7 +230,7 @@ a {
   align-items: center;
   gap: 10px;
   width: 100%;
-  margin-top: 8px;
+  margin-top: 18px;
 }
 
 .datebar .side {

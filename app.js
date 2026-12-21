@@ -1,4 +1,4 @@
-import { venueById, wedding } from "./data.js?v=5";
+import { venueById, wedding } from "./data.js?v=6";
 
 const bind = {
   blessing: wedding.blessing,
@@ -17,6 +17,15 @@ document.querySelectorAll("[data-bind]").forEach((node) => {
   if (node.dataset.bind === "invitationLine") {
     node.replaceChildren(...value.split("\n").map((line) => el("span", null, line)));
     return;
+  }
+  if (node.dataset.bind === "brideLineage" || node.dataset.bind === "groomLineage") {
+    const match = value.match(/^(Daughter of|Son of) (Smt\. .+?) and (Shri .+)$/);
+    if (match) {
+      const first = el("span", "parent", match[2]);
+      const second = el("span", "parent", match[3]);
+      node.replaceChildren(match[1] + " ", first, " and ", second);
+      return;
+    }
   }
   node.textContent = value;
 });
@@ -220,7 +229,7 @@ function closing() {
   section.append(el("p", "line", wedding.closing.line), el("p", null, wedding.closing.sub));
   const mark = document.createElement("img");
   mark.className = "mark";
-  mark.src = "photos/logo.png?v=5";
+  mark.src = "photos/logo.png?v=6";
   mark.alt = "Pavani and Shashank, 24th January, 2027";
   mark.width = 1190;
   mark.height = 1190;
