@@ -1,4 +1,4 @@
-import { venueById, wedding } from "./data.js?v=10";
+import { venueById, wedding } from "./data.js?v=11";
 
 const bind = {
   blessing: wedding.blessing,
@@ -229,7 +229,7 @@ function closing() {
   section.append(el("p", "line", wedding.closing.line), el("p", null, wedding.closing.sub));
   const mark = document.createElement("img");
   mark.className = "mark";
-  mark.src = "photos/logo.webp?v=10";
+  mark.src = "photos/logo.webp?v=11";
   mark.alt = "Pavani and Shashank, 24th January, 2027";
   mark.width = 840;
   mark.height = 840;
@@ -311,57 +311,6 @@ if (petalLayer && !reduceMotion.matches) {
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
-}
-
-const music = document.querySelector(".music");
-const score = document.querySelector("#score");
-if (music && score) {
-  let wantMusic = true;
-
-  const showPlaying = () => {
-    music.setAttribute("aria-pressed", "true");
-    music.setAttribute("aria-label", "Mute music");
-    music.textContent = "Mute";
-  };
-
-  const showSilent = (label) => {
-    music.setAttribute("aria-pressed", "false");
-    music.setAttribute("aria-label", label);
-    music.textContent = "Music";
-  };
-
-  const playScore = async () => {
-    if (!wantMusic) return;
-    try {
-      await score.play();
-      showPlaying();
-    } catch (error) {
-      showSilent("Music starts on the next tap");
-    }
-  };
-
-  music.addEventListener("click", async (event) => {
-    event.stopPropagation();
-    if (!score.paused) {
-      wantMusic = false;
-      score.pause();
-      showSilent("Play music");
-      return;
-    }
-    wantMusic = true;
-    await playScore();
-  });
-
-  const startFromGesture = (event) => {
-    if (!wantMusic || !score.paused) return;
-    if (event.target instanceof Element && event.target.closest(".music")) return;
-    playScore();
-  };
-
-  document.addEventListener("pointerdown", startFromGesture);
-  document.addEventListener("touchend", startFromGesture);
-  document.addEventListener("keydown", startFromGesture);
-  playScore();
 }
 
 let copyTimer = 0;
