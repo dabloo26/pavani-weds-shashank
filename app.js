@@ -1,4 +1,4 @@
-import { venueById, wedding } from "./data.js";
+import { venueById, wedding } from "./data.js?v=5";
 
 const bind = {
   blessing: wedding.blessing,
@@ -220,7 +220,7 @@ function closing() {
   section.append(el("p", "line", wedding.closing.line), el("p", null, wedding.closing.sub));
   const mark = document.createElement("img");
   mark.className = "mark";
-  mark.src = "photos/logo.png";
+  mark.src = "photos/logo.png?v=5";
   mark.alt = "Pavani and Shashank, 24th January, 2027";
   mark.width = 1190;
   mark.height = 1190;
