@@ -119,17 +119,17 @@ function feather() {
   mark.innerHTML = `
     <defs>
       <linearGradient id="${id}-vane" gradientUnits="userSpaceOnUse" x1="-108" y1="0" x2="108" y2="0">
-        <stop offset="0" stop-color="#e4bc6a"/>
-        <stop offset="0.5" stop-color="#7a1c32"/>
-        <stop offset="1" stop-color="#e4bc6a"/>
+        <stop offset="0" stop-color="#c49241"/>
+        <stop offset="0.5" stop-color="#593713"/>
+        <stop offset="1" stop-color="#c49241"/>
       </linearGradient>
     </defs>
-    <line x1="8" y1="28" x2="108" y2="28" stroke="#7a1c32" stroke-width="1" stroke-linecap="round"/>
-    <line x1="252" y1="28" x2="352" y2="28" stroke="#7a1c32" stroke-width="1" stroke-linecap="round"/>
+    <line x1="8" y1="28" x2="108" y2="28" stroke="#593713" stroke-width="1" stroke-linecap="round"/>
+    <line x1="252" y1="28" x2="352" y2="28" stroke="#593713" stroke-width="1" stroke-linecap="round"/>
     <g transform="translate(180 28)">
       <path d="M0 0 C-30 -16 -78 -14 -108 0 C-78 14 -30 16 0 0Z" fill="url(#${id}-vane)"/>
       <path d="M0 0 C30 -16 78 -14 108 0 C78 14 30 16 0 0Z" fill="url(#${id}-vane)"/>
-      <g fill="none" stroke="#fff8ee" stroke-width="0.8" stroke-linecap="round" opacity="0.85">
+      <g fill="none" stroke="#fdf1e6" stroke-width="0.8" stroke-linecap="round" opacity="0.85">
         <path d="M-96 -6 C-78 -4 -62 -2 -48 0"/>
         <path d="M-96 6 C-78 4 -62 2 -48 0"/>
         <path d="M-78 -12 C-64 -8 -52 -4 -40 0"/>
@@ -143,13 +143,13 @@ function feather() {
         <path d="M58 -14 C48 -9 40 -4 30 0"/>
         <path d="M58 14 C48 9 40 4 30 0"/>
       </g>
-      <line x1="-108" y1="0" x2="108" y2="0" stroke="#7a1c32" stroke-width="1"/>
-      <ellipse rx="16" ry="19" fill="#7a1c32"/>
-      <ellipse rx="13" ry="15.5" fill="#e4bc6a"/>
-      <ellipse rx="9.4" ry="11.4" fill="#7a1c32"/>
-      <ellipse rx="6.2" ry="7.6" fill="#fff8ee"/>
-      <ellipse rx="3.1" ry="3.8" fill="#7a1c32"/>
-      <ellipse cx="-1.1" cy="-1.4" rx="1" ry="1.2" fill="#e4bc6a"/>
+      <line x1="-108" y1="0" x2="108" y2="0" stroke="#593713" stroke-width="1"/>
+      <ellipse rx="16" ry="19" fill="#593713"/>
+      <ellipse rx="13" ry="15.5" fill="#c49241"/>
+      <ellipse rx="9.4" ry="11.4" fill="#d9275a"/>
+      <ellipse rx="6.2" ry="7.6" fill="#fdf1e6"/>
+      <ellipse rx="3.1" ry="3.8" fill="#ec782a"/>
+      <ellipse cx="-1.1" cy="-1.4" rx="1" ry="1.2" fill="#c49241"/>
     </g>
   `;
   return mark;
@@ -218,29 +218,12 @@ function rsvp() {
 function closing() {
   const section = el("footer", "closing");
   section.append(el("p", "line", wedding.closing.line), el("p", null, wedding.closing.sub));
-  const mark = el("div", "mark");
-  mark.setAttribute("role", "img");
-  mark.setAttribute("aria-label", "Pavani and Shashank, 23 and 24 January 2027");
-  mark.innerHTML = `
-    <svg viewBox="0 0 260 172" aria-hidden="true">
-      <ellipse cx="130" cy="94" rx="116" ry="66" fill="var(--paper-hi)"/>
-      <ellipse cx="130" cy="94" rx="124" ry="74" fill="none" stroke="currentColor" stroke-width="0.7"/>
-      <ellipse cx="130" cy="94" rx="116" ry="66" fill="none" stroke="currentColor" stroke-width="1.2"/>
-      <ellipse cx="130" cy="28" rx="30" ry="16" fill="var(--paper)"/>
-      <g transform="translate(130 30)" fill="currentColor">
-        <path d="M0 5 C-10 3 -24 -4 -38 0 C-24 3 -12 7 0 5Z"/>
-        <path d="M0 5 C10 3 24 -4 38 0 C24 3 12 7 0 5Z"/>
-        <path d="M-14 3 C-20 -6 -8 -10 -4 -3" fill="none" stroke="currentColor" stroke-width="0.9"/>
-        <path d="M14 3 C20 -6 8 -10 4 -3" fill="none" stroke="currentColor" stroke-width="0.9"/>
-        <ellipse cy="-2" rx="4.4" ry="3.5" fill="var(--paper-hi)"/>
-        <ellipse cy="-2" rx="1.7" ry="1.35" fill="currentColor"/>
-      </g>
-    </svg>
-    <div class="mark-face">
-      <div class="mark-letters"><span>P</span><em>&amp;</em><span>S</span></div>
-      <div class="mark-line" aria-hidden="true"><i></i></div>
-      <p class="mark-date">23 · 24 · 2027</p>
-    </div>`;
+  const mark = document.createElement("img");
+  mark.className = "mark";
+  mark.src = "photos/logo.png";
+  mark.alt = "Pavani and Shashank, 24th January, 2027";
+  mark.width = 1190;
+  mark.height = 1190;
   section.append(mark);
   return section;
 }
