@@ -1,4 +1,4 @@
-import { venueById, wedding } from "./data.js?v=7";
+import { venueById, wedding } from "./data.js?v=8";
 
 const bind = {
   blessing: wedding.blessing,
@@ -229,10 +229,10 @@ function closing() {
   section.append(el("p", "line", wedding.closing.line), el("p", null, wedding.closing.sub));
   const mark = document.createElement("img");
   mark.className = "mark";
-  mark.src = "photos/logo.png?v=7";
+  mark.src = "photos/logo.webp?v=8";
   mark.alt = "Pavani and Shashank, 24th January, 2027";
-  mark.width = 1190;
-  mark.height = 1190;
+  mark.width = 840;
+  mark.height = 840;
   section.append(mark);
   return section;
 }
@@ -311,6 +311,28 @@ if (petalLayer && !reduceMotion.matches) {
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
+}
+
+const music = document.querySelector(".music");
+const score = document.querySelector("#score");
+if (music && score) {
+  music.addEventListener("click", async () => {
+    if (score.paused) {
+      try {
+        await score.play();
+      } catch (error) {
+        return;
+      }
+      music.setAttribute("aria-pressed", "true");
+      music.setAttribute("aria-label", "Mute music");
+      music.textContent = "Mute";
+    } else {
+      score.pause();
+      music.setAttribute("aria-pressed", "false");
+      music.setAttribute("aria-label", "Play music");
+      music.textContent = "Music";
+    }
+  });
 }
 
 let copyTimer = 0;
