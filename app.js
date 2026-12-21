@@ -1,4 +1,4 @@
-import { venueById, wedding } from "./data.js?v=6";
+import { venueById, wedding } from "./data.js?v=7";
 
 const bind = {
   blessing: wedding.blessing,
@@ -229,7 +229,7 @@ function closing() {
   section.append(el("p", "line", wedding.closing.line), el("p", null, wedding.closing.sub));
   const mark = document.createElement("img");
   mark.className = "mark";
-  mark.src = "photos/logo.png?v=6";
+  mark.src = "photos/logo.png?v=7";
   mark.alt = "Pavani and Shashank, 24th January, 2027";
   mark.width = 1190;
   mark.height = 1190;
@@ -266,6 +266,51 @@ if (countdown) {
       if (tick() === 0) window.clearInterval(timer);
     }, 1000);
   }
+}
+
+const petalLayer = document.querySelector(".petals");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (petalLayer && !reduceMotion.matches) {
+  const petals = [...petalLayer.querySelectorAll("i")].map((el) => ({ el, x: 0, y: 0 }));
+  const pointer = { x: 0, y: 0, on: false };
+  const remember = (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.on = true;
+  };
+  const release = () => {
+    pointer.on = false;
+  };
+  window.addEventListener("pointermove", remember, { passive: true });
+  window.addEventListener("pointerdown", remember, { passive: true });
+  window.addEventListener("pointerup", release, { passive: true });
+  window.addEventListener("pointercancel", release, { passive: true });
+  window.addEventListener("pointerleave", release, { passive: true });
+  const radius = 84;
+  const step = () => {
+    for (const petal of petals) {
+      const box = petal.el.getBoundingClientRect();
+      const cx = box.left + box.width / 2;
+      const cy = box.top + box.height / 2;
+      let tx = 0;
+      let ty = 0;
+      if (pointer.on) {
+        const dx = cx - pointer.x;
+        const dy = cy - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < radius && dist > 0.2) {
+          const force = (1 - dist / radius) * 34;
+          tx = (dx / dist) * force;
+          ty = (dy / dist) * force;
+        }
+      }
+      petal.x += (tx - petal.x) * 0.16;
+      petal.y += (ty - petal.y) * 0.16;
+      petal.el.style.translate = petal.x.toFixed(1) + "px " + petal.y.toFixed(1) + "px";
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 let copyTimer = 0;
