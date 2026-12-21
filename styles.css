@@ -203,9 +203,13 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 16px 0 4px;
+  margin: 18px 0;
   font: italic 400 1.35rem/1 var(--display);
   color: var(--gold-line);
+}
+
+.names .join + .name {
+  margin-top: 10px;
 }
 
 .names .join::before,
@@ -627,6 +631,9 @@ a {
   align-items: stretch;
   gap: 2px;
   padding: 16px 0 14px;
+}
+
+.places li + li {
   border-top: 1px solid rgba(253, 241, 230, 0.35);
 }
 

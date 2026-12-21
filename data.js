@@ -2,7 +2,7 @@
  * All wedding facts live here. The page reads this file.
  * Do not invent extra events. Edit this when a detail changes.
  *
- * coupleIntro is null because the project has no biography yet.
+ * coupleIntro is the short line under the countdown.
  */
 
 export const wedding = {
@@ -10,7 +10,7 @@ export const wedding = {
   blessing: "॥ श्री गणेशाय नमः ॥",
   invitationLine: "You are invited\nto the wedding of",
   lede: "Two days, from Vidya Niwas to Aamrapaali Living Green Resort.",
-  coupleIntro: null,
+  coupleIntro: "Join us in Lucknow for two days of celebration, from Matri Pujan at Vidya Niwas to the wedding.",
   dates: {
     start: "2027-01-23",
     end: "2027-01-24",
