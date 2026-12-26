@@ -1,4 +1,4 @@
-import { venueById, wedding } from "./data.js?v=12";
+import { venueById, wedding } from "./data.js?v=18";
 
 const bind = {
   blessing: wedding.blessing,
@@ -229,7 +229,7 @@ function closing() {
   section.append(el("p", "line", wedding.closing.line), el("p", null, wedding.closing.sub));
   const mark = document.createElement("img");
   mark.className = "mark";
-  mark.src = "photos/logo.webp?v=12";
+  mark.src = "photos/logo.webp?v=18";
   mark.alt = "Pavani and Shashank, 24th January, 2027";
   mark.width = 840;
   mark.height = 840;
@@ -320,14 +320,14 @@ if (music && score) {
 
   const showPlaying = () => {
     music.setAttribute("aria-pressed", "true");
-    music.setAttribute("aria-label", "Mute music");
-    music.textContent = "Mute";
+    music.setAttribute("aria-label", "Turn music off");
+    music.textContent = "Music on";
   };
 
   const showSilent = (label) => {
     music.setAttribute("aria-pressed", "false");
     music.setAttribute("aria-label", label);
-    music.textContent = "Music";
+    music.textContent = "Music off";
   };
 
   const playScore = async () => {
@@ -336,7 +336,7 @@ if (music && score) {
       await score.play();
       showPlaying();
     } catch (error) {
-      showSilent("Music starts on the next tap");
+      showSilent("Turn music on");
     }
   };
 
@@ -345,7 +345,7 @@ if (music && score) {
     if (!score.paused) {
       wantMusic = false;
       score.pause();
-      showSilent("Play music");
+      showSilent("Turn music on");
       return;
     }
     wantMusic = true;

@@ -823,7 +823,7 @@ a {
   right: max(14px, env(safe-area-inset-right, 0px));
   bottom: max(14px, env(safe-area-inset-bottom, 0px));
   z-index: 6;
-  min-width: 72px;
+  min-width: 108px;
   min-height: 40px;
   padding: 8px 14px;
   border: 1px solid var(--gold);
